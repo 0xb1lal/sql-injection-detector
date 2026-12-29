@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SQL Injection Detector</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <h1>SQL Injection Detector</h1>
+  <nav>
+    <a href="#input">Analyze</a><a href="#results">Results</a>
+    <a href="#performance">Model Performance</a><a href="#history">History</a>
+  </nav>
+</header>
+<main>
+  <section id="input">
+    <h2>Analyze a query</h2>
+    <p class="muted">Enter any text that could be typed into a form field or URL. It is checked as you type.</p>
+    <div id="box">
+      <textarea id="query" rows="5" maxlength="5000" spellcheck="false" autofocus aria-label="Query"
+        placeholder="Example: ' OR '1'='1"></textarea>
+      <div id="live" role="status">Start typing</div>
+    </div>
+    <button id="analyze" class="primary">Run full analysis</button>
+    <p class="error" id="error" role="alert"></p>
+    <h3>Examples</h3>
+    <div id="examples"></div>
+  </section>
+
+  <section id="results"><h2>Analysis result</h2><div id="result"><p class="muted">No analysis yet. <a href="#input">Enter a query</a>.</p></div></section>
+
+  <section id="performance"><h2>Model performance</h2><div id="models"></div></section>
+
+  <section id="history">
+    <h2>Analysis history</h2>
+    <div class="tools">
+      <input id="search" type="search" placeholder="Search queries" aria-label="Search queries">
+      <select id="filter" aria-label="Result type">
+        <option value="">All results</option><option value="sqli">Attacks only</option><option value="safe">Clean only</option>
+      </select>
+      <button id="clear" class="danger">Clear history</button>
+    </div>
+    <p class="muted" id="count"></p>
+    <div class="scroll"><table><thead><tr><th>Date</th><th>Query</th><th>Result</th><th>Confidence</th><th>Danger</th></tr></thead><tbody id="rows"></tbody></table></div>
+  </section>
+</main>
+<script src="/static/app.js"></script>
+</body>
+</html>

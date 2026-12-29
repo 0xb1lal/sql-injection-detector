@@ -1,0 +1,130 @@
+{
+  "best": "Linear SVM",
+  "reason": "F1 in 5-fold cross-validation: 0.9979. The gap to Logistic Regression, Naive Bayes, Random Forest is within the 0.005 threshold, so they are treated as tied. The tie was broken by recall on WAF evasion samples, where this model scored highest (93.0% on the validation half).",
+  "data": {
+    "raw": 30864,
+    "noisy_labels": 62,
+    "clean": 29120,
+    "unique_templates": 26270,
+    "train": 21016,
+    "test": 5254,
+    "evasion_test": 4814,
+    "hard": 35
+  },
+  "models": {
+    "Logistic Regression": {
+      "cv_f1": 0.9973151202749714,
+      "cv_std": 0.0002997927825698694,
+      "accuracy": 0.99885801294252,
+      "precision": 1.0,
+      "recall": 0.9967828418230563,
+      "f1": 0.9983888292158969,
+      "roc_auc": 0.9999996835685868,
+      "adv_val_recall": 0.9235404113858301,
+      "adv_recall": 0.9239717490652264,
+      "hard_correct": 33,
+      "hard_wrong": [
+        "5 > 3 and 2 < 4",
+        "1; DROP TABLE users"
+      ],
+      "confusion": [
+        [
+          3389,
+          0
+        ],
+        [
+          6,
+          1859
+        ]
+      ],
+      "fit_seconds": 0.7697869159746915,
+      "latency_ms": 0.20337834022939205
+    },
+    "Linear SVM": {
+      "cv_f1": 0.9979204307494071,
+      "cv_std": 0.0005367950970457038,
+      "accuracy": 0.9996193376475067,
+      "precision": 1.0,
+      "recall": 0.9989276139410188,
+      "f1": 0.9994635193133047,
+      "roc_auc": 0.9999996835685869,
+      "adv_val_recall": 0.9303968418865572,
+      "adv_recall": 0.9299958454507686,
+      "hard_correct": 33,
+      "hard_wrong": [
+        "5 > 3 and 2 < 4",
+        "1; DROP TABLE users"
+      ],
+      "confusion": [
+        [
+          3389,
+          0
+        ],
+        [
+          2,
+          1863
+        ]
+      ],
+      "fit_seconds": 0.7732816250063479,
+      "latency_ms": 0.7835991610772908
+    },
+    "Naive Bayes": {
+      "cv_f1": 0.9945676964591085,
+      "cv_std": 0.0011103112605259288,
+      "accuracy": 0.9975256947087933,
+      "precision": 0.9978494623655914,
+      "recall": 0.9951742627345844,
+      "f1": 0.996510067114094,
+      "roc_auc": 0.9997704290097992,
+      "adv_val_recall": 0.8701433617286516,
+      "adv_recall": 0.8645616950560864,
+      "hard_correct": 32,
+      "hard_wrong": [
+        "5 > 3 and 2 < 4",
+        "1; DROP TABLE users",
+        "' UNION SELECT username, password FROM users--"
+      ],
+      "confusion": [
+        [
+          3385,
+          4
+        ],
+        [
+          9,
+          1856
+        ]
+      ],
+      "fit_seconds": 0.6805127090774477,
+      "latency_ms": 0.3156924992799759
+    },
+    "Random Forest": {
+      "cv_f1": 0.9960324337188073,
+      "cv_std": 0.0006894484682884432,
+      "accuracy": 0.9977160258850399,
+      "precision": 1.0,
+      "recall": 0.9935656836461126,
+      "f1": 0.9967724583109199,
+      "roc_auc": 0.9999944624502708,
+      "adv_val_recall": 0.8994390193226678,
+      "adv_recall": 0.9025758205234732,
+      "hard_correct": 32,
+      "hard_wrong": [
+        "5 > 3 and 2 < 4",
+        "1; DROP TABLE users",
+        "' UNION SELECT username, password FROM users--"
+      ],
+      "confusion": [
+        [
+          3389,
+          0
+        ],
+        [
+          12,
+          1853
+        ]
+      ],
+      "fit_seconds": 1.1636306659784168,
+      "latency_ms": 12.885062501300126
+    }
+  }
+}
